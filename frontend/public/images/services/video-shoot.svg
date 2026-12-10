@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+  <rect width="640" height="340" fill="#0b0f19"/>
+  <text x="320" y="34" text-anchor="middle" fill="#f59e0b" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">COMMERCIAL VIDEO SHOOT SAMPLE</text>
+  <!-- Studio Camera Viewfinder Frame -->
+  <rect x="90" y="58" width="460" height="246" rx="12" fill="#111827" stroke="#334155" stroke-width="3"/>
+  <circle cx="122" cy="84" r="7" fill="#ef4444"/>
+  <text x="138" y="89" fill="#ef4444" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800">REC 4K 24FPS</text>
+  <text x="520" y="89" text-anchor="end" fill="#94a3b8" font-family="Segoe UI,Arial,sans-serif" font-size="12">00:00:20:00</text>
+  <!-- Center Target -->
+  <rect x="145" y="112" width="350" height="145" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="320" y="175" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="800">ANS CREATIONS</text>
+  <text x="320" y="208" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">AD FILM &amp; DCP MASTERING</text>
+  <text x="320" y="286" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI,Arial,sans-serif" font-size="12">SCRIPT &bull; SHOOT &bull; VOICEOVER &bull; CINEMA EDIT</text>
+</svg>

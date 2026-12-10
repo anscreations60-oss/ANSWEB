@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+  <rect width="640" height="340" fill="#1e293b"/>
+  <!-- Lobby Wall & Floor -->
+  <rect x="0" y="270" width="640" height="70" fill="#0f172a"/>
+  <text x="320" y="34" text-anchor="middle" fill="#f59e0b" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">LOBBY &amp; WALL BRANDING SAMPLE</text>
+  <!-- Illuminated Backlit Wall Frame -->
+  <rect x="85" y="58" width="470" height="196" rx="8" fill="#0b0f19" stroke="#f59e0b" stroke-width="6"/>
+  <rect x="103" y="76" width="434" height="160" rx="4" fill="#dc2626"/>
+  <text x="320" y="138" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="36" font-weight="800" letter-spacing="2">ANS CREATIONS</text>
+  <text x="320" y="176" text-anchor="middle" fill="#fef08a" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">BACKLIT LOBBY WALL PANEL</text>
+  <text x="320" y="206" text-anchor="middle" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="12">HIGH-FOOTFALL FOYER VISIBILITY</text>
+</svg>

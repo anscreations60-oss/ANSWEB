@@ -1,0 +1,40 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+publish/
+logs/
+
+# Runtime SQL LocalDB, DataProtection Keys, Backups & Uploads
+backend/TheatreAds.Api/App_Data/
+backend/TheatreAds.Api/wwwroot/uploads/
+backend/TheatreAds.Api/wwwroot/assets/
+backend/TheatreAds.Api/wwwroot/images/
+backend/TheatreAds.Api/wwwroot/icons/
+backend/TheatreAds.Api/wwwroot/manifest.webmanifest
+backend/TheatreAds.Api/wwwroot/sw.js
+backend/TheatreAds.Api/wwwroot/index.html
+
+# Node / React / Vite
+node_modules/
+frontend/dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.local
+
+# Environment / Local Secrets
+.env
+.env.local
+.env.*.local
+appsettings.Production.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json

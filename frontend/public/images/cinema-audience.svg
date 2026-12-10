@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="screenGlow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#1e293b" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#070a12" stop-opacity="1" />
+    </radialGradient>
+    <linearGradient id="curtainGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#450a0a" />
+      <stop offset="30%" stop-color="#991b1b" />
+      <stop offset="60%" stop-color="#7f1d1d" />
+      <stop offset="100%" stop-color="#3b0707" />
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#05070d" />
+    </linearGradient>
+    <linearGradient id="seatBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#690e0e" />
+    </linearGradient>
+    <linearGradient id="seatBackFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+  </defs>
+
+  <!-- Auditorium wall & ambient screen glow -->
+  <rect width="800" height="440" fill="#070a12" />
+  <rect width="800" height="440" fill="url(#screenGlow)" />
+
+  <!-- Subtle ceiling acoustic panels & aisle lights -->
+  <polygon points="120,0 680,0 620,65 180,65" fill="#0f1626" opacity="0.7" />
+  <polygon points="180,65 620,65 660,295 140,295" fill="#0b101d" opacity="0.55" />
+
+  <!-- Projector light cone -->
+  <polygon points="400,20 130,275 670,275" fill="#fef3c7" opacity="0.06" />
+
+  <!-- Left & Right Velvet Curtains -->
+  <rect x="0" y="0" width="54" height="440" fill="url(#curtainGrad)" />
+  <rect x="16" y="0" width="10" height="440" fill="#450a0a" opacity="0.55" />
+  <rect x="36" y="0" width="8" height="440" fill="#b91c1c" opacity="0.35" />
+
+  <rect x="746" y="0" width="54" height="440" fill="url(#curtainGrad)" />
+  <rect x="756" y="0" width="10" height="440" fill="#450a0a" opacity="0.55" />
+  <rect x="774" y="0" width="8" height="440" fill="#b91c1c" opacity="0.35" />
+
+  <!-- Stage & Floor -->
+  <rect x="54" y="238" width="692" height="202" fill="url(#floorGrad)" />
+  <rect x="70" y="234" width="660" height="6" rx="2" fill="#b45309" opacity="0.6" />
+
+  <!-- Back Row Seats -->
+  <g opacity="0.9">
+    <rect x="95" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="148" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="201" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="254" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="307" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="360" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="413" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="466" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="519" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="572" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="625" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+    <rect x="678" y="248" width="46" height="38" rx="7" fill="#7f1d1d" />
+  </g>
+
+  <!-- Back Row Audience Silhouettes -->
+  <g fill="#090d16">
+    <circle cx="171" cy="242" r="11" />
+    <path d="M153,266 Q171,250 189,266 L189,286 L153,286 Z" />
+    <circle cx="277" cy="241" r="11" />
+    <path d="M259,266 Q277,250 295,266 L295,286 L259,286 Z" />
+    <circle cx="383" cy="241" r="11" />
+    <path d="M365,266 Q383,250 401,266 L401,286 L365,286 Z" />
+    <circle cx="436" cy="242" r="11" />
+    <path d="M418,266 Q436,250 454,266 L454,286 L418,286 Z" />
+    <circle cx="542" cy="241" r="11" />
+    <path d="M524,266 Q542,250 560,266 L560,286 L524,286 Z" />
+    <circle cx="648" cy="242" r="11" />
+    <path d="M630,266 Q648,250 666,266 L666,286 L630,286 Z" />
+  </g>
+
+  <!-- Middle Row Seats -->
+  <g>
+    <rect x="75" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="139" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="203" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="267" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="331" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="395" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="459" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="523" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="587" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+    <rect x="651" y="282" width="56" height="54" rx="9" fill="url(#seatBack)" stroke="#450a0a" stroke-width="1.5" />
+  </g>
+
+  <!-- Middle Row Audience Silhouettes -->
+  <g fill="#070b14">
+    <circle cx="103" cy="276" r="14" />
+    <path d="M81,306 Q103,286 125,306 L125,336 L81,336 Z" />
+    <circle cx="231" cy="274" r="14" />
+    <path d="M209,306 Q231,286 253,306 L253,336 L209,336 Z" />
+    <circle cx="295" cy="276" r="14" />
+    <path d="M273,306 Q295,286 317,306 L317,336 L273,336 Z" />
+    <circle cx="359" cy="274" r="14" />
+    <path d="M337,306 Q359,286 381,306 L381,336 L337,336 Z" />
+    <circle cx="487" cy="275" r="14" />
+    <path d="M465,306 Q487,286 509,306 L509,336 L465,336 Z" />
+    <circle cx="551" cy="274" r="14" />
+    <path d="M529,306 Q551,286 573,306 L573,336 L529,336 Z" />
+    <circle cx="679" cy="276" r="14" />
+    <path d="M657,306 Q679,286 701,306 L701,336 L657,336 Z" />
+  </g>
+
+  <!-- Front Foreground Row Seats & Moviegoers -->
+  <g>
+    <rect x="46" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="128" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="210" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="292" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="374" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="456" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="538" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="620" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+    <rect x="702" y="330" width="72" height="110" rx="12" fill="url(#seatBackFront)" stroke="#450a0a" stroke-width="2" />
+  </g>
+
+  <!-- Foreground Audience Silhouettes -->
+  <g fill="#04060b">
+    <circle cx="164" cy="322" r="18" />
+    <path d="M133,360 Q164,334 195,360 L195,440 L133,440 Z" />
+    <circle cx="246" cy="324" r="17" />
+    <path d="M216,360 Q246,336 276,360 L276,440 L216,440 Z" />
+    <circle cx="410" cy="321" r="18" />
+    <path d="M379,360 Q410,334 441,360 L441,440 L379,440 Z" />
+    <circle cx="492" cy="323" r="18" />
+    <path d="M461,360 Q492,335 523,360 L523,440 L461,440 Z" />
+    <circle cx="574" cy="322" r="17" />
+    <path d="M544,360 Q574,335 604,360 L604,440 L544,440 Z" />
+    <circle cx="656" cy="324" r="18" />
+    <path d="M625,360 Q656,336 687,360 L687,440 L625,440 Z" />
+  </g>
+</svg>

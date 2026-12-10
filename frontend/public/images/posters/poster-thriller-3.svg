@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="50%" stop-color="#0f3d5e"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#bg3)"/>
+  <circle cx="180" cy="180" r="145" fill="url(#glow3)"/>
+  <circle cx="180" cy="175" r="76" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
+  <circle cx="180" cy="175" r="52" fill="#0c4a6e" stroke="#f59e0b" stroke-width="2.5"/>
+  <polygon points="180,136 196,184 164,184" fill="#38bdf8"/>
+  <rect x="24" y="22" width="312" height="436" rx="14" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="74" y="34" width="212" height="26" rx="13" fill="#0284c7"/>
+  <text x="180" y="51" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">REPUBLIC DAY TENTPOLE</text>
+  <text x="180" y="295" text-anchor="middle" fill="#bae6fd" font-family="Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.5">HIGH-OCTANE SCI-FI</text>
+  <text x="180" y="336" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-size="32" font-weight="900" letter-spacing="2">MISSION</text>
+  <text x="180" y="372" text-anchor="middle" fill="#38bdf8" font-family="Arial Black, sans-serif" font-size="36" font-weight="900" letter-spacing="3">SURYA</text>
+  <rect x="44" y="395" width="272" height="1" fill="#ffffff" opacity="0.25"/>
+  <text x="180" y="420" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">RELEASING: 26 JAN 2027</text>
+  <rect x="52" y="432" width="256" height="22" rx="6" fill="#38bdf8"/>
+  <text x="180" y="447" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">PAN-INDIA RELEASE • ADVERTISE ON SCREEN</text>
+</svg>
