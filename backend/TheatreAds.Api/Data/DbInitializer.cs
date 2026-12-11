@@ -8,7 +8,8 @@ public static class DbInitializer
 {
     public static async Task SeedAsync(AppDbContext db, string? appDataDir = null)
     {
-        await EnsureLocalDbDatabaseCreatedAsync(db, appDataDir);
+        if (!db.Database.IsNpgsql())
+            await EnsureLocalDbDatabaseCreatedAsync(db, appDataDir);
         await db.Database.MigrateAsync();
 
         if (!await db.AdminUsers.AnyAsync())
@@ -358,16 +359,20 @@ public static class DbInitializer
         await db.SaveChangesAsync();
 
         // Clean up legacy placeholder zero PIN codes ("000000", "00000")
-        await db.Database.ExecuteSqlRawAsync(
-            "UPDATE Theatres SET PinCode = '' WHERE PinCode IN ('000000', '00000', '0')");
+        await db.Theatres
+            .Where(t => t.PinCode == "000000" || t.PinCode == "00000" || t.PinCode == "0")
+            .ExecuteUpdateAsync(s => s.SetProperty(t => t.PinCode, ""));
 
         // Normalize legacy enquiry statuses to current labels
-        await db.Database.ExecuteSqlRawAsync(
-            "UPDATE Enquiries SET Status = 'Proposal Sent' WHERE Status = 'Quotation Sent'");
-        await db.Database.ExecuteSqlRawAsync(
-            "UPDATE Enquiries SET Status = 'Negotiation in Process' WHERE Status = 'Negotiation'");
-        await db.Database.ExecuteSqlRawAsync(
-            "UPDATE Enquiries SET Status = 'Not interested' WHERE Status = 'Rejected'");
+        await db.Enquiries
+            .Where(e => e.Status == "Quotation Sent")
+            .ExecuteUpdateAsync(s => s.SetProperty(e => e.Status, "Proposal Sent"));
+        await db.Enquiries
+            .Where(e => e.Status == "Negotiation")
+            .ExecuteUpdateAsync(s => s.SetProperty(e => e.Status, "Negotiation in Process"));
+        await db.Enquiries
+            .Where(e => e.Status == "Rejected")
+            .ExecuteUpdateAsync(s => s.SetProperty(e => e.Status, "Not interested"));
 
         // Ensure any existing customer accounts have default mobile-number password hash
         var customersWithoutPwd = await db.Customers

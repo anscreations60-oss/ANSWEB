@@ -71,14 +71,19 @@ jobs:
           OCI_USER: ${{ secrets.OCI_USER }}
           OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
           JWT_KEY: ${{ secrets.JWT_KEY }}
-          SQL_SA_PASSWORD: ${{ secrets.SQL_SA_PASSWORD }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          CUSTOM_DB_CONN: ${{ secrets.DB_CONNECTION_STRING }}
         run: |
-          for var_name in OCI_HOST OCI_USER OCI_SSH_KEY JWT_KEY SQL_SA_PASSWORD; do
+          for var_name in OCI_HOST OCI_USER OCI_SSH_KEY JWT_KEY; do
             if [ -z "${!var_name}" ]; then
               echo "::error::Missing required GitHub Actions Secret: $var_name"
               exit 1
             fi
           done
+          if [ -z "$POSTGRES_PASSWORD" ] && [ -z "$CUSTOM_DB_CONN" ]; then
+            echo "::error::Provide either POSTGRES_PASSWORD or DB_CONNECTION_STRING in GitHub Secrets."
+            exit 1
+          fi
 
       - name: Configure SSH Client
         env:
@@ -98,10 +103,12 @@ jobs:
           OCI_SSH_PORT: ${{ vars.OCI_SSH_PORT || '22' }}
           OCI_APP_DIR: ${{ vars.OCI_APP_DIR || '/opt/theatreads' }}
           APP_PORT: ${{ vars.APP_PORT || '80' }}
-          MSSQL_IMAGE: ${{ vars.MSSQL_IMAGE || 'mcr.microsoft.com/mssql/server:2022-latest' }}
+          POSTGRES_IMAGE: ${{ vars.POSTGRES_IMAGE || 'postgres:16-alpine' }}
+          POSTGRES_DB: ${{ vars.POSTGRES_DB || 'theatreads' }}
+          POSTGRES_USER: ${{ vars.POSTGRES_USER || 'theatreads_app' }}
           CORS_ORIGIN_0: ${{ vars.CORS_ORIGIN_0 || 'http://localhost' }}
           CORS_ORIGIN_1: ${{ vars.CORS_ORIGIN_1 || 'http://127.0.0.1' }}
-          SQL_SA_PASSWORD: ${{ secrets.SQL_SA_PASSWORD }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
           JWT_KEY: ${{ secrets.JWT_KEY }}
           CUSTOM_DB_CONN: ${{ secrets.DB_CONNECTION_STRING }}
         run: |
@@ -121,15 +128,18 @@ jobs:
           scp $SSH_OPTS deploy_bundle/Dockerfile.runtime deploy_bundle/docker-compose.yml "$OCI_USER@$OCI_HOST:$OCI_APP_DIR/"
 
           # Build .env locally (not echoed to logs) and copy securely
+          PG_PASS="${POSTGRES_PASSWORD:-unused_external_db}"
           DB_CONN="${CUSTOM_DB_CONN}"
           if [ -z "$DB_CONN" ]; then
-            DB_CONN="Server=sqlserver,1433;Database=TheatreAdsDb;User Id=sa;Password=${SQL_SA_PASSWORD};TrustServerCertificate=True;MultipleActiveResultSets=true"
+            DB_CONN="Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
           fi
 
           {
             printf 'APP_PORT=%s\n' "$APP_PORT"
-            printf 'MSSQL_IMAGE=%s\n' "$MSSQL_IMAGE"
-            printf 'SQL_SA_PASSWORD=%s\n' "$SQL_SA_PASSWORD"
+            printf 'POSTGRES_IMAGE=%s\n' "$POSTGRES_IMAGE"
+            printf 'POSTGRES_DB=%s\n' "$POSTGRES_DB"
+            printf 'POSTGRES_USER=%s\n' "$POSTGRES_USER"
+            printf 'POSTGRES_PASSWORD=%s\n' "$PG_PASS"
             printf 'DB_CONNECTION_STRING=%s\n' "$DB_CONN"
             printf 'JWT_KEY=%s\n' "$JWT_KEY"
             printf 'CORS_ORIGIN_0=%s\n' "$CORS_ORIGIN_0"

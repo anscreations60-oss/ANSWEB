@@ -22,8 +22,26 @@ builder.Services.AddDataProtection()
     .PersistKeysToFileSystem(new DirectoryInfo(keysFolder))
     .SetApplicationName("TheatreAds.Api");
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
+var connStr = builder.Configuration.GetConnectionString("DefaultConnection") ?? string.Empty;
+var dbProvider = builder.Configuration["DatabaseProvider"] ?? string.Empty;
+var usePostgres = dbProvider.Equals("PostgreSQL", StringComparison.OrdinalIgnoreCase)
+    || dbProvider.Equals("Postgres", StringComparison.OrdinalIgnoreCase)
+    || connStr.Contains("Host=", StringComparison.OrdinalIgnoreCase)
+    || connStr.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase)
+    || connStr.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase);
+
+if (usePostgres)
+{
+    builder.Services.AddDbContext<AppDbContext, PostgresDbContext>(options =>
+        options.UseNpgsql(connStr));
+}
+else
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlServer(connStr));
+}
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<JwtTokenService>();

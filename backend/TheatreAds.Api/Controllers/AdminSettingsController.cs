@@ -326,11 +326,19 @@ public class AdminSettingsController : ControllerBase
         });
     }
 
-    // SQL Server Database Backup
+    // Database Backup
     [Authorize(Roles = "SuperAdmin,Admin")]
     [HttpPost("system/backup")]
     public async Task<IActionResult> BackupDatabase()
     {
+        if (_db.Database.IsNpgsql())
+        {
+            return BadRequest(new
+            {
+                message = "On PostgreSQL / Docker deployments, database backups are stored on the persistent PostgreSQL volume and can be exported via pg_dump on the host."
+            });
+        }
+
         var backupDir = Path.Combine(_env.ContentRootPath, "App_Data", "Backups");
         Directory.CreateDirectory(backupDir);
 
