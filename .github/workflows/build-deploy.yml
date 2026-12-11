@@ -114,8 +114,51 @@ jobs:
         run: |
           SSH_OPTS="-i ~/.ssh/oci_key -p $OCI_SSH_PORT -o StrictHostKeyChecking=no"
 
-          # Ensure target directories exist on OCI VM
-          ssh $SSH_OPTS "$OCI_USER@$OCI_HOST" "mkdir -p '$OCI_APP_DIR/app' '$OCI_APP_DIR/data/App_Data' '$OCI_APP_DIR/data/uploads'"
+          # Ensure target directories, rsync, and Docker exist on OCI VM
+          ssh $SSH_OPTS "$OCI_USER@$OCI_HOST" bash -s -- "$OCI_APP_DIR" "$APP_PORT" <<'EOF'
+            set -euo pipefail
+            APP_DIR="$1"
+            PORT="$2"
+            ME="$(whoami)"
+
+            if ! mkdir -p "$APP_DIR/app" "$APP_DIR/data/App_Data" "$APP_DIR/data/uploads" 2>/dev/null; then
+              sudo mkdir -p "$APP_DIR/app" "$APP_DIR/data/App_Data" "$APP_DIR/data/uploads"
+              sudo chown -R "$ME:$ME" "$APP_DIR"
+            fi
+
+            if ! command -v rsync >/dev/null 2>&1; then
+              if command -v apt-get >/dev/null 2>&1; then
+                sudo apt-get update -qq && sudo apt-get install -y -qq rsync curl
+              elif command -v dnf >/dev/null 2>&1; then
+                sudo dnf install -y -q rsync curl
+              fi
+            fi
+
+            if ! command -v docker >/dev/null 2>&1; then
+              echo "Installing Docker on OCI VM..."
+              if [ -f /etc/oracle-release ] || [ -f /etc/redhat-release ]; then
+                sudo dnf install -y -q dnf-utils
+                sudo dnf config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+                sudo dnf install -y -q docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+              else
+                curl -fsSL https://get.docker.com | sudo sh
+              fi
+              sudo systemctl enable --now docker
+              sudo usermod -aG docker "$ME" || true
+            fi
+
+            if command -v firewall-cmd >/dev/null 2>&1 && sudo systemctl is-active --quiet firewalld; then
+              sudo firewall-cmd --permanent --add-port="${PORT}/tcp" >/dev/null 2>&1 || true
+              sudo firewall-cmd --reload >/dev/null 2>&1 || true
+            elif command -v iptables >/dev/null 2>&1; then
+              if ! sudo iptables -C INPUT -p tcp --dport "$PORT" -m state --state NEW -j ACCEPT 2>/dev/null; then
+                sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport "$PORT" -j ACCEPT 2>/dev/null || sudo iptables -I INPUT 1 -p tcp --dport "$PORT" -j ACCEPT 2>/dev/null || true
+                if command -v netfilter-persistent >/dev/null 2>&1; then
+                  sudo netfilter-persistent save >/dev/null 2>&1 || true
+                fi
+              fi
+            fi
+          EOF
 
           # Sync compiled app preserving runtime App_Data & uploaded user media
           rsync -az --delete \
