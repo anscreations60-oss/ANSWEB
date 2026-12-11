@@ -1,6 +1,7 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -93,6 +94,14 @@ builder.Services.AddSwaggerGen(c =>
 
 var app = builder.Build();
 
+var forwardedOptions = new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+};
+forwardedOptions.KnownNetworks.Clear();
+forwardedOptions.KnownProxies.Clear();
+app.UseForwardedHeaders(forwardedOptions);
+
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
 // Ensure uploads directory exists
@@ -100,11 +109,21 @@ var webRoot = app.Environment.WebRootPath ?? Path.Combine(app.Environment.Conten
 Directory.CreateDirectory(Path.Combine(webRoot, "uploads", "theatres"));
 Directory.CreateDirectory(Path.Combine(webRoot, "uploads", "quotations"));
 Directory.CreateDirectory(Path.Combine(webRoot, "uploads", "posters"));
+Directory.CreateDirectory(Path.Combine(webRoot, "uploads", "formats"));
 
-using (var scope = app.Services.CreateScope())
+for (var attempt = 1; ; attempt++)
 {
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await DbInitializer.SeedAsync(db, appDataDir);
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await DbInitializer.SeedAsync(db, appDataDir);
+        break;
+    }
+    catch when (attempt < 5)
+    {
+        await Task.Delay(TimeSpan.FromSeconds(4));
+    }
 }
 
 if (app.Environment.IsDevelopment())
@@ -128,6 +147,7 @@ app.UseCors("FrontendPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok", utc = DateTime.UtcNow }));
 app.MapControllers();
 app.MapFallbackToFile("index.html", new StaticFileOptions
 {
