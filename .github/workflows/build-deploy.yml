@@ -55,7 +55,7 @@ jobs:
 
   deploy-oci:
     needs: build
-    if: ${{ (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && vars.OCI_DEPLOY_ENABLED == 'true' }}
+    if: ${{ (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && vars.OCI_DEPLOY_ENABLED != 'false' }}
     runs-on: ubuntu-latest
 
     steps:

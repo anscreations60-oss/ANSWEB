@@ -43,7 +43,7 @@ In your GitHub repository (`https://github.com/anscreations60-oss/ANSWEB`), go t
 
 | Variable Name | Required | Default | Example / Notes |
 |---|---|---|---|
-| `OCI_DEPLOY_ENABLED` | **Yes** | `false` | Set to `true` to enable automatic deployment to OCI |
+| `OCI_DEPLOY_ENABLED` | Optional | `true` | Enabled by default on `main`; set to `false` only to pause OCI deployments |
 | `OCI_APP_DIR` | Optional | `/opt/theatreads` | Target deployment directory on the OCI instance |
 | `OCI_SSH_PORT` | Optional | `22` | SSH port on the OCI VM |
 | `APP_PORT` | Optional | `80` | Public port mapped on the OCI VM (`80` for direct HTTP, or `5080` if using Nginx on `80/443`) |
