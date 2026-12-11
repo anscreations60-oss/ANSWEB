@@ -89,7 +89,7 @@ jobs:
         env:
           OCI_HOST: ${{ secrets.OCI_HOST }}
           OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
-          OCI_SSH_PORT: ${{ vars.OCI_SSH_PORT || '22' }}
+          OCI_SSH_PORT: ${{ vars.OCI_SSH_PORT || secrets.OCI_SSH_PORT || '22' }}
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$OCI_SSH_KEY" | tr -d '\r' > ~/.ssh/oci_key
@@ -100,14 +100,14 @@ jobs:
         env:
           OCI_HOST: ${{ secrets.OCI_HOST }}
           OCI_USER: ${{ secrets.OCI_USER }}
-          OCI_SSH_PORT: ${{ vars.OCI_SSH_PORT || '22' }}
-          OCI_APP_DIR: ${{ vars.OCI_APP_DIR || '/opt/theatreads' }}
-          APP_PORT: ${{ vars.APP_PORT || '80' }}
-          POSTGRES_IMAGE: ${{ vars.POSTGRES_IMAGE || 'postgres:16-alpine' }}
-          POSTGRES_DB: ${{ vars.POSTGRES_DB || 'theatreads' }}
-          POSTGRES_USER: ${{ vars.POSTGRES_USER || 'theatreads_app' }}
-          CORS_ORIGIN_0: ${{ vars.CORS_ORIGIN_0 || 'http://localhost' }}
-          CORS_ORIGIN_1: ${{ vars.CORS_ORIGIN_1 || 'http://127.0.0.1' }}
+          OCI_SSH_PORT: ${{ vars.OCI_SSH_PORT || secrets.OCI_SSH_PORT || '22' }}
+          OCI_APP_DIR: ${{ vars.OCI_APP_DIR || secrets.OCI_APP_DIR || '/opt/theatreads' }}
+          APP_PORT: ${{ vars.APP_PORT || secrets.APP_PORT || '80' }}
+          POSTGRES_IMAGE: ${{ vars.POSTGRES_IMAGE || secrets.POSTGRES_IMAGE || 'postgres:16-alpine' }}
+          POSTGRES_DB: ${{ vars.POSTGRES_DB || secrets.POSTGRES_DB || 'theatreads' }}
+          POSTGRES_USER: ${{ vars.POSTGRES_USER || secrets.POSTGRES_USER || 'theatreads_app' }}
+          CORS_ORIGIN_0: ${{ vars.CORS_ORIGIN_0 || secrets.CORS_ORIGIN_0 || 'http://localhost' }}
+          CORS_ORIGIN_1: ${{ vars.CORS_ORIGIN_1 || secrets.CORS_ORIGIN_1 || 'http://127.0.0.1' }}
           POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
           JWT_KEY: ${{ secrets.JWT_KEY }}
           CUSTOM_DB_CONN: ${{ secrets.DB_CONNECTION_STRING }}
@@ -204,6 +204,30 @@ jobs:
             DOCKER_CMD="docker"
             if ! docker info >/dev/null 2>&1; then
               DOCKER_CMD="sudo docker"
+            fi
+
+            # Stop only existing web container first so we can check if host port is held by another service
+            $DOCKER_CMD compose stop web >/dev/null 2>&1 || true
+
+            if ss -ltnH 2>/dev/null | grep -qE "[:.]${PORT}[[:space:]]"; then
+              echo "::warning::Host port $PORT is already in use by another process:"
+              sudo ss -tulpn | grep -E "[:.]${PORT}[[:space:]]" || true
+              if [ "$PORT" = "80" ]; then
+                echo "::warning::Falling back to APP_PORT=5080 so TheatreAds starts cleanly alongside your existing port 80 service."
+                PORT="5080"
+                sed -i 's/^APP_PORT=.*/APP_PORT=5080/' .env
+                if command -v firewall-cmd >/dev/null 2>&1 && sudo systemctl is-active --quiet firewalld; then
+                  sudo firewall-cmd --permanent --add-port="5080/tcp" >/dev/null 2>&1 || true
+                  sudo firewall-cmd --reload >/dev/null 2>&1 || true
+                elif command -v iptables >/dev/null 2>&1; then
+                  if ! sudo iptables -C INPUT -p tcp --dport 5080 -m state --state NEW -j ACCEPT 2>/dev/null; then
+                    sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 5080 -j ACCEPT 2>/dev/null || sudo iptables -I INPUT 1 -p tcp --dport 5080 -j ACCEPT 2>/dev/null || true
+                    if command -v netfilter-persistent >/dev/null 2>&1; then
+                      sudo netfilter-persistent save >/dev/null 2>&1 || true
+                    fi
+                  fi
+                fi
+              fi
             fi
 
             $DOCKER_CMD compose up -d --build --remove-orphans
