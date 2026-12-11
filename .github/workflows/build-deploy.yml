@@ -113,6 +113,7 @@ jobs:
           CUSTOM_DB_CONN: ${{ secrets.DB_CONNECTION_STRING }}
         run: |
           SSH_OPTS="-i ~/.ssh/oci_key -p $OCI_SSH_PORT -o StrictHostKeyChecking=no"
+          SCP_OPTS="-i ~/.ssh/oci_key -P $OCI_SSH_PORT -o StrictHostKeyChecking=no"
 
           # Ensure target directories, rsync, and Docker exist on OCI VM
           ssh $SSH_OPTS "$OCI_USER@$OCI_HOST" bash -s -- "$OCI_APP_DIR" "$APP_PORT" <<'EOF'
@@ -168,7 +169,7 @@ jobs:
             deploy_bundle/app/ "$OCI_USER@$OCI_HOST:$OCI_APP_DIR/app/"
 
           # Upload Dockerfile & docker-compose.yml
-          scp $SSH_OPTS deploy_bundle/Dockerfile.runtime deploy_bundle/docker-compose.yml "$OCI_USER@$OCI_HOST:$OCI_APP_DIR/"
+          scp $SCP_OPTS deploy_bundle/Dockerfile.runtime deploy_bundle/docker-compose.yml "$OCI_USER@$OCI_HOST:$OCI_APP_DIR/"
 
           # Build .env locally (not echoed to logs) and copy securely
           PG_PASS="${POSTGRES_PASSWORD:-unused_external_db}"
@@ -189,7 +190,7 @@ jobs:
             printf 'CORS_ORIGIN_1=%s\n' "$CORS_ORIGIN_1"
           } > /tmp/oci.env
           chmod 600 /tmp/oci.env
-          scp $SSH_OPTS /tmp/oci.env "$OCI_USER@$OCI_HOST:$OCI_APP_DIR/.env"
+          scp $SCP_OPTS /tmp/oci.env "$OCI_USER@$OCI_HOST:$OCI_APP_DIR/.env"
           rm -f /tmp/oci.env
 
           # Restart containers and verify health endpoint
